@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FCE4EC">
+  <title>HeartLink | طه &amp; مريم ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================================================
+       DESIGN TOKENS: Midnight Navy • Champagne Gold • Warm White • Soft Pink
+       ======================================================================== */
+    :root {
+      --navy-deep: #070C1B;
+      --navy: #0D152C;
+      --navy-mid: #142042;
+      --gold-light: #F5E3C3;
+      --gold: #DFC08E;
+      --gold-deep: #B9935C;
+      --warm-white: #FAF6F0;
+      --warm-white-muted: rgba(250, 246, 240, 0.78);
+      --warm-white-soft: rgba(250, 246, 240, 0.56);
+      --pink-bg-1: #FFF5F8;
+      --pink-bg-2: #FCE4EC;
+      --pink-bg-3: #F7D2DF;
+      --pink-accent: #E288A7;
+      --pink-accent-deep: #C46385;
+      --pink-ink: #4A2835;
+      --pink-muted: #7C5161;
+
+      --glass-pink-bg: rgba(255, 255, 255, 0.70);
+      --glass-pink-bg-strong: rgba(255, 255, 255, 0.85);
+      --glass-pink-border: rgba(255, 255, 255, 0.94);
+      --glass-pink-ring: rgba(226, 136, 167, 0.24);
+      --glass-blur: blur(20px) saturate(155%);
+      --glass-pink-shadow:
+        0 16px 38px rgba(176, 104, 130, 0.16),
+        0 4px 12px rgba(176, 104, 130, 0.08),
+        0 0 0 1px rgba(226, 136, 167, 0.18);
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-ar: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Amiri", Georgia, serif;
+      --font-script: "Aref Ruqaa", "Amiri", serif;
+      --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--pink-bg-2);
+    }
+
+    body {
+      min-height: 100svh;
+      background-color: var(--pink-bg-2);
+      color: var(--warm-white);
+      font-family: var(--font-ar);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+      height: 100svh;
+    }
+
+    [hidden] { display: none !important; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+    /* ========================================================================
+       0. PASSWORD LOCK SCREEN (Soft Pink Glass Gate — Password: حياه)
+       ======================================================================== */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      width: 100%;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.4rem;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.90) 0%, transparent 45%),
+        radial-gradient(circle at 84% 82%, rgba(232, 155, 181, 0.38) 0%, transparent 52%),
+        radial-gradient(circle at 50% 45%, rgba(255, 240, 245, 0.74) 0%, transparent 66%),
+        linear-gradient(155deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 52%, var(--pink-bg-3) 100%);
+      transition: opacity 0.78s var(--ease), transform 0.78s var(--ease), filter 0.78s ease;
+    }
+
+    .lock-screen.is-exiting {
+      opacity: 0;
+      transform: scale(1.045);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .lock-screen.is-gone {
+      display: none;
+    }
+
+    .lock-card {
+      position: relative;
+      z-index: 2;
+      width: min(392px, 100%);
+      padding: 2.15rem 1.5rem 1.85rem;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 26px 60px rgba(176, 104, 130, 0.22),
+        0 6px 16px rgba(196, 99, 133, 0.10),
+        inset 0 1px 0 #FFFFFF;
+      text-align: center;
+      color: var(--pink-ink);
+      animation: popReveal 0.65s var(--ease) both;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+
+    .lock-card.is-shaking {
+      animation: lockShake 0.46s ease-in-out;
+    }
+
+    .lock-card.is-unlocked {
+      transform: scale(1.02);
+      box-shadow:
+        0 30px 68px rgba(196, 99, 133, 0.32),
+        0 0 0 2px rgba(212, 120, 153, 0.38),
+        inset 0 1px 0 #FFFFFF;
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px); }
+      36% { transform: translateX(8px); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(5px); }
+      88% { transform: translateX(-2px); }
+    }
+
+    .lock-crest {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #EC9DB9 0%, #C76688 100%);
+      box-shadow:
+        0 14px 28px rgba(199, 102, 136, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      transition: transform 0.4s var(--ease), background 0.4s ease;
+    }
+
+    .lock-crest::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 120, 153, 0.42);
+      animation: finalCtaPulse 2.8s ease-out infinite;
+    }
+
+    .lock-card.is-unlocked .lock-crest {
+      transform: scale(1.12);
+    }
+
+    .lock-crest .icon-unlocked { display: none; }
+    .lock-card.is-unlocked .lock-crest .icon-locked { display: none; }
+    .lock-card.is-unlocked .lock-crest .icon-unlocked { display: block; }
+
+    .lock-couple-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.3rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(242, 178, 200, 0.24);
+      border: 1px solid rgba(212, 120, 153, 0.34);
+      color: #6B2340;
+      font-family: var(--font-script);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.72rem;
+    }
+
+    .lock-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 6vw, 1.92rem);
+      font-weight: 700;
+      line-height: 1.38;
+      color: #6B2340;
+      margin-bottom: 0.32rem;
+    }
+
+    .lock-subtitle {
+      font-size: 0.94rem;
+      color: var(--pink-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .lock-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .lock-input {
+      width: 100%;
+      height: 54px;
+      padding: 0 3.1rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(226, 136, 167, 0.36);
+      background: rgba(255, 255, 255, 0.92);
+      color: #5A2239;
+      font-family: var(--font-ar);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+      box-shadow:
+        inset 0 2px 6px rgba(176, 104, 130, 0.08),
+        0 8px 20px rgba(176, 104, 130, 0.10);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .lock-input::placeholder {
+      font-weight: 400;
+      font-size: 0.96rem;
+      color: rgba(124, 81, 97, 0.62);
+    }
+
+    .lock-input:focus {
+      border-color: var(--pink-accent-deep);
+      background: #FFFFFF;
+      box-shadow:
+        0 0 0 4px rgba(226, 136, 167, 0.20),
+        0 10px 24px rgba(176, 104, 130, 0.14);
+    }
+
+    .lock-eye-btn {
+      position: absolute;
+      inset-inline-end: 0.55rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: var(--pink-muted);
+      display: grid;
+      place-items: center;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lock-eye-btn:hover {
+      color: var(--pink-accent-deep);
+      background: rgba(242, 178, 200, 0.22);
+    }
+
+    .lock-eye-btn .eye-closed { display: none; }
+    .lock-eye-btn.is-shown .eye-open { display: none; }
+    .lock-eye-btn.is-shown .eye-closed { display: block; }
+
+    .lock-error {
+      min-height: 24px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #B9375E;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.24s ease, transform 0.24s var(--ease);
+    }
+
+    .lock-error.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lock-submit-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, #E792B0 0%, #C66386 100%);
+      color: #FFFFFF;
+      font-size: 1.06rem;
+      font-weight: 700;
+      box-shadow:
+        0 14px 30px rgba(198, 99, 134, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      transition: transform 0.26s var(--ease), box-shadow 0.26s ease, opacity 0.25s ease;
+    }
+
+    .lock-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 36px rgba(198, 99, 134, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.52);
+    }
+
+    .lock-submit-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ========================================================================
+       1. OPENING SEARCH SCREEN (Soft Pink + 3D Search Bar + Typing + Welcome)
+       ======================================================================== */
+    .search-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      width: 100%;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(232, 155, 181, 0.36) 0%, transparent 50%),
+        radial-gradient(circle at 50% 45%, rgba(255, 240, 245, 0.72) 0%, transparent 65%),
+        linear-gradient(155deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 52%, var(--pink-bg-3) 100%);
+      transition: opacity 0.95s var(--ease), transform 0.95s var(--ease), filter 0.95s ease;
+    }
+
+    .search-screen.is-exiting {
+      opacity: 0;
+      transform: scale(1.045);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .search-screen.is-gone {
+      display: none;
+    }
+
+    .search-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(36px);
+      opacity: 0.55;
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+    .search-orb--1 {
+      width: 220px;
+      height: 220px;
+      top: 10%;
+      right: -40px;
+      background: rgba(242, 178, 200, 0.6);
+    }
+    .search-orb--2 {
+      width: 260px;
+      height: 260px;
+      bottom: 8%;
+      left: -60px;
+      background: rgba(245, 227, 195, 0.55);
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-16px) scale(1.05); }
+    }
+
+    .search-stage {
+      position: relative;
+      z-index: 2;
+      width: min(540px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.45rem;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .search-stage.is-ready {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .search-bar-shell {
+      width: 100%;
+      min-height: 66px;
+      padding: 0.55rem 1.35rem 0.55rem 0.6rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 20px 44px rgba(176, 104, 130, 0.19),
+        0 8px 18px rgba(176, 104, 130, 0.11),
+        0 2px 0 rgba(232, 184, 201, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease, opacity 0.55s ease;
+    }
+
+    .search-bar-shell.is-hiding {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.96);
+    }
+
+    .search-icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 0;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #E896B3 0%, #D47899 100%);
+      box-shadow:
+        0 8px 18px rgba(212, 120, 153, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s ease;
+      pointer-events: none;
+    }
+
+    .search-icon-btn.is-pressing {
+      transform: scale(0.84);
+      box-shadow: 0 3px 10px rgba(212, 120, 153, 0.45);
+    }
+
+    .search-text-track {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-inline-end: 0.2rem;
+      font-size: clamp(1rem, 3.8vw, 1.24rem);
+      font-weight: 500;
+      color: var(--pink-ink);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .search-caret {
+      display: inline-block;
+      width: 2.2px;
+      height: 1.3em;
+      margin-inline-start: 3px;
+      border-radius: 2px;
+      background: #D47899;
+      animation: caretBlink 0.78s steps(1, end) infinite;
+      flex-shrink: 0;
+    }
+    .search-caret.is-stopped { opacity: 0; animation: none; }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .search-feedback-slot {
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .search-loader {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 26px rgba(176, 104, 130, 0.14);
+      animation: fadeSlideIn 0.35s var(--ease) both;
+    }
+
+    .search-loader span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D980A0;
+      animation: dotPulse 0.9s ease-in-out infinite;
+    }
+    .search-loader span:nth-child(2) { animation-delay: 0.16s; }
+    .search-loader span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.55); opacity: 0.45; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .search-found-pill {
+      padding: 0.7rem 1.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 16px 34px rgba(176, 104, 130, 0.18);
+      font-size: clamp(1.22rem, 4.4vw, 1.5rem);
+      font-weight: 600;
+      color: var(--pink-ink);
+      animation: popReveal 0.55s var(--ease) both;
+    }
+
+    .reveal-magic-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .welcome-2027-banner {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      pointer-events: none;
+    }
+
+    .mariam-halo {
+      position: absolute;
+      width: min(320px, 82vw);
+      height: min(320px, 82vw);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(247, 210, 223, 0.52) 45%, rgba(245, 227, 195, 0.22) 70%, transparent 100%);
+      filter: blur(18px);
+      opacity: 0;
+      transform: scale(0.45);
+      transition: opacity 1.1s var(--ease), transform 1.25s var(--ease);
+    }
+
+    .mariam-halo.is-visible {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+
+    .mariam-ring {
+      position: absolute;
+      width: min(250px, 68vw);
+      height: min(250px, 68vw);
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 120, 153, 0.42);
+      box-shadow: 0 0 32px rgba(232, 155, 181, 0.34), inset 0 0 24px rgba(255, 255, 255, 0.65);
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    .mariam-ring.is-visible {
+      animation: mariamRingBloom 2.2s var(--ease) forwards;
+    }
+
+    @keyframes mariamRingBloom {
+      0% { opacity: 0; transform: scale(0.42); }
+      35% { opacity: 0.92; }
+      100% { opacity: 0; transform: scale(1.55); }
+    }
+
+    .mariam-crest {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 0.55rem;
+      font-size: 1.25rem;
+      letter-spacing: 0.4em;
+      color: #C46385;
+      opacity: 0;
+      transform: translateY(10px) scale(0.8);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+      text-shadow: 0 4px 16px rgba(212, 120, 153, 0.45);
+    }
+
+    .mariam-crest.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .welcome-2027-text {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-script);
+      font-size: clamp(2.55rem, 11.2vw, 4.15rem);
+      font-weight: 700;
+      line-height: 1.48;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18em 0.32em;
+      max-width: min(390px, 92vw);
+    }
+
+    .mariam-word {
+      display: inline-block;
+      color: #6B2340;
+      text-shadow: 0 6px 22px rgba(196, 99, 133, 0.24), 0 1px 0 rgba(255, 255, 255, 0.65);
+      filter: blur(12px);
+      opacity: 0;
+      transform: translateY(22px) scale(0.88);
+      transition:
+        opacity 0.9s var(--ease),
+        transform 0.95s var(--ease),
+        filter 0.9s var(--ease);
+    }
+
+    .mariam-word--name {
+      font-size: 1.18em;
+      color: #6B2340;
+    }
+
+    .welcome-2027-text.is-visible .mariam-word {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .welcome-2027-text.is-visible .mariam-word:nth-child(1) { transition-delay: 0.05s; }
+    .welcome-2027-text.is-visible .mariam-word:nth-child(2) { transition-delay: 0.24s; }
+    .welcome-2027-text.is-visible .mariam-word:nth-child(3) { transition-delay: 0.48s; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popReveal {
+      0% { opacity: 0; transform: translateY(14px) scale(0.88); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ========================================================================
+       2. MAIN HERO SCREEN (Full-Screen Festive Video + 2027 + طه & مريم)
+       ======================================================================== */
+    .hero-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.6rem;
+      background-color: var(--navy-deep);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s var(--ease), transform 1s var(--ease), visibility 0s linear 1s;
+    }
+
+    .hero-screen.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      transition: opacity 1s var(--ease), transform 1s var(--ease), visibility 0s linear 0s;
+    }
+
+    .hero-screen.is-leaving {
+      opacity: 0;
+      transform: scale(1.035);
+      pointer-events: none;
+      transition: opacity 0.82s var(--ease), transform 0.82s var(--ease), visibility 0s linear 0.82s;
+    }
+
+    .hero-bg-canvas,
+    .hero-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .hero-bg-canvas { z-index: 0; }
+    .hero-bg-video {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+    .hero-bg-video.is-ready { opacity: 0.86; }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 50% at 50% 42%, rgba(223, 192, 142, 0.15) 0%, transparent 68%),
+        radial-gradient(ellipse 52% 40% at 24% 82%, rgba(242, 184, 201, 0.12) 0%, transparent 65%),
+        linear-gradient(
+          180deg,
+          rgba(7, 12, 27, 0.56) 0%,
+          rgba(10, 16, 34, 0.44) 45%,
+          rgba(7, 12, 27, 0.78) 100%
+        );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      width: min(560px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(0.85rem, 2.4vh, 1.35rem);
+    }
+
+    .hero-year {
+      font-family: var(--font-display);
+      font-size: clamp(5.2rem, 22vw, 9.2rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #FFF5E2 0%, #E7CBA0 48%, #BD955B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 28px rgba(223, 192, 142, 0.36)) drop-shadow(0 10px 26px rgba(0, 0, 0, 0.52));
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s var(--ease) 0.15s, transform 0.9s var(--ease) 0.15s;
+    }
+
+    .hero-names {
+      font-family: var(--font-script);
+      font-size: clamp(2.35rem, 9.2vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      color: var(--warm-white);
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55), 0 0 24px rgba(247, 210, 223, 0.25);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s var(--ease) 0.38s, transform 0.9s var(--ease) 0.38s;
+    }
+
+    .hero-amp {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-inline: 0.18em;
+    }
+
+    .hero-love-line {
+      font-size: clamp(1rem, 3.6vw, 1.18rem);
+      font-weight: 400;
+      line-height: 1.88;
+      color: rgba(250, 246, 240, 0.9);
+      max-width: 440px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s var(--ease) 0.58s, transform 0.9s var(--ease) 0.58s;
+    }
+
+    .hero-glass-cta {
+      margin-top: 0.6rem;
+      min-width: 214px;
+      min-height: 54px;
+      padding: 0.88rem 2.3rem;
+      border-radius: 999px;
+      font-size: 1.06rem;
+      font-weight: 500;
+      color: var(--warm-white);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(247, 210, 223, 0.12) 55%,
+        rgba(223, 192, 142, 0.18) 100%
+      );
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 250, 244, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.52),
+        0 18px 38px rgba(0, 0, 0, 0.42),
+        0 0 26px rgba(223, 192, 142, 0.18);
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.9s var(--ease) 0.78s,
+        transform 0.3s var(--ease),
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+
+    .hero-screen.is-active .hero-year,
+    .hero-screen.is-active .hero-names,
+    .hero-screen.is-active .hero-love-line,
+    .hero-screen.is-active .hero-glass-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-glass-cta:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: rgba(245, 227, 195, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        0 22px 44px rgba(0, 0, 0, 0.48),
+        0 0 30px rgba(223, 192, 142, 0.28);
+    }
+    .hero-glass-cta:active { transform: scale(0.96); }
+
+    /* ========================================================================
+       3-7. MAIN CONTENT EXPERIENCE — SOFT PINK MOBILE-ONLY GLASS DESIGN
+       ======================================================================== */
+    .content-page {
+      position: relative;
+      min-height: 100svh;
+      color: var(--pink-ink);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(255, 255, 255, 0.88) 0%, transparent 42%),
+        radial-gradient(circle at 86% 26%, rgba(232, 155, 181, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 18% 54%, rgba(245, 227, 195, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 84% 78%, rgba(232, 155, 181, 0.32) 0%, transparent 50%),
+        linear-gradient(170deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 50%, var(--pink-bg-3) 100%);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+      padding-bottom: max(5.6rem, env(safe-area-inset-bottom, 5.6rem));
+    }
+
+    .content-page.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(430px, calc(100% - 1.8rem));
+      margin-inline: auto;
+    }
+
+    .story-section {
+      padding-block: 2.25rem;
+    }
+
+    .story-section--counter {
+      padding-top: 2.85rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 6.8vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--pink-ink);
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--pink-muted);
+      margin-top: -0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-date-pill {
+      display: table;
+      margin: -0.65rem auto 1.35rem;
+      padding: 0.32rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 20px rgba(176, 104, 130, 0.12);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--pink-accent-deep);
+    }
+
+    .section-title--en {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 8.6vw, 2.95rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #B9557A 0%, #D47899 52%, #B68A55 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.64s var(--ease) var(--d, 0ms), transform 0.64s var(--ease) var(--d, 0ms);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .d-1 { --d: 65ms; }
+    .d-2 { --d: 130ms; }
+    .d-3 { --d: 195ms; }
+
+    /* ========================================================================
+       3. LIVE ELAPSED COUNTER (6 Calendar Units in Soft-Pink iOS Glass Cards)
+       ======================================================================== */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.72rem;
+    }
+
+    .counter-card {
+      padding: 1.15rem 0.45rem;
+      border-radius: 22px;
+      background: var(--glass-pink-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-pink-border);
+      box-shadow: var(--glass-pink-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s ease;
+    }
+
+    .counter-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 20px 42px rgba(176, 104, 130, 0.22),
+        0 0 0 1px rgba(212, 120, 153, 0.32);
+    }
+
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 7.2vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--pink-accent-deep);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+
+    .counter-num.is-tick {
+      transform: scale(1.08);
+    }
+
+    .counter-label {
+      margin-top: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--pink-muted);
+    }
+
+    /* ========================================================================
+       3B. SPECIAL DATE HIGHLIGHT CARD (22/09/2026)
+       ======================================================================== */
+    .milestone-card {
+      padding: 1.55rem 1.35rem;
+      border-radius: 26px;
+      background: var(--glass-pink-bg-strong);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-pink-border);
+      box-shadow: var(--glass-pink-shadow);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .milestone-date-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 1.15rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(242, 178, 200, 0.34), rgba(245, 227, 195, 0.46));
+      border: 1px solid rgba(212, 120, 153, 0.36);
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7D2B4C;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .milestone-text {
+      font-size: 1.02rem;
+      font-weight: 500;
+      line-height: 1.88;
+      color: var(--pink-ink);
+    }
+
+    /* ========================================================================
+       4. PROMISES SECTION (3 Stacked Vertical Glass Boxes)
+       ======================================================================== */
+    .promises-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .promise-card {
+      padding: 1.3rem 1.25rem;
+      border-radius: 22px;
+      background: var(--glass-pink-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-pink-border);
+      box-shadow: var(--glass-pink-shadow);
+      text-align: center;
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.88;
+      color: var(--pink-ink);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s ease;
+    }
+
+    .promise-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 42px rgba(176, 104, 130, 0.22),
+        0 0 0 1px rgba(212, 120, 153, 0.32);
+    }
+
+    /* ========================================================================
+       5. INTERACTIVE FLIP MESSAGE CARDS (3 Vertical Mobile Gift Cards)
+       ======================================================================== */
+    .messages-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 202px;
+      perspective: 1100px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.4rem 1.25rem;
+      box-shadow: var(--glass-pink-shadow);
+    }
+
+    .flip-face--front {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.84) 0%, rgba(252, 228, 236, 0.78) 100%);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-pink-border);
+      overflow: hidden;
+    }
+
+    .flip-face--front::before,
+    .flip-face--front::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(226, 136, 167, 0.28), rgba(212, 120, 153, 0.14));
+    }
+    .flip-face--front::before {
+      width: 18px;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .flip-face--front::after {
+      height: 18px;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .gift-emblem {
+      position: relative;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #E896B3 0%, #CC6E90 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 24px rgba(204, 110, 144, 0.34);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .flip-card:hover .gift-emblem {
+      transform: scale(1.06);
+    }
+
+    .flip-face--back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 243, 247, 0.88) 100%);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(226, 136, 167, 0.42);
+    }
+
+    .flip-message-text {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.85;
+      color: var(--pink-ink);
+    }
+
+    /* ========================================================================
+       6. ELEGANT VISUAL DIVIDER & FINALE CTA ("I Love You")
+       ======================================================================== */
+    .luxury-divider {
+      width: min(290px, 72%);
+      margin: 0.4rem auto 0;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .luxury-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(196, 99, 133, 0.55), transparent);
+    }
+    .luxury-divider svg {
+      flex-shrink: 0;
+      color: var(--pink-accent-deep);
+      filter: drop-shadow(0 4px 10px rgba(196, 99, 133, 0.28));
+    }
+
+    .finale-teaser {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--pink-muted);
+      margin-top: -0.55rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .final-cta-wrap {
+      margin-top: 1.45rem;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 1.5rem;
+    }
+
+    .final-cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-width: 224px;
+      padding: 0.96rem 2.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 236, 243, 0.86));
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 18px 40px rgba(176, 104, 130, 0.28),
+        0 4px 12px rgba(196, 99, 133, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      color: #6B2340;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease), background-color 0.3s ease;
+    }
+
+    .final-cta-btn::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(212, 120, 153, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      animation: finalCtaPulse 2.6s ease-out infinite;
+    }
+
+    .final-cta-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        0 24px 48px rgba(176, 104, 130, 0.34),
+        0 6px 16px rgba(196, 99, 133, 0.22),
+        inset 0 1px 0 #FFFFFF;
+    }
+
+    .final-cta-btn:active {
+      transform: scale(0.95);
+    }
+
+    .final-cta-heart {
+      color: var(--pink-accent-deep);
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    @keyframes finalCtaPulse {
+      0% { transform: scale(0.97); opacity: 0.65; }
+      75% { transform: scale(1.1); opacity: 0; }
+      100% { transform: scale(1.1); opacity: 0; }
+    }
+
+    /* ========================================================================
+       7. DEDICATED SECOND PAGE: ROMANTIC LOVE LETTER
+       ======================================================================== */
+    .final-letter-page {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.94), transparent 44%),
+        radial-gradient(circle at 84% 82%, rgba(242, 178, 200, 0.56), transparent 50%),
+        linear-gradient(160deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 52%, var(--pink-bg-3) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.2rem 1.05rem 5.2rem;
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.68s var(--ease), transform 0.72s var(--ease);
+    }
+
+    .final-letter-page.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .final-letter-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .final-letter-shell {
+      position: relative;
+      z-index: 2;
+      width: min(410px, 100%);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .final-letter-card {
+      width: 100%;
+      padding: 2.15rem 1.45rem 1.95rem;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 28px 66px rgba(176, 104, 130, 0.24),
+        0 4px 16px rgba(196, 99, 133, 0.12),
+        inset 0 1px 0 #FFFFFF;
+      text-align: center;
+    }
+
+    .final-letter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.34rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(242, 178, 200, 0.24);
+      border: 1px solid rgba(212, 120, 153, 0.34);
+      color: #6B2340;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.95rem;
+    }
+
+    .final-letter-heading {
+      font-family: var(--font-script);
+      font-size: clamp(1.55rem, 6.2vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.48;
+      color: #6B2340;
+      margin-bottom: 1.15rem;
+      text-shadow: 0 4px 16px rgba(255, 255, 255, 0.9);
+    }
+
+    .final-letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      text-align: center;
+    }
+
+    .final-letter-para {
+      font-size: clamp(0.98rem, 3.85vw, 1.06rem);
+      line-height: 2.02;
+      color: var(--pink-ink);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .final-letter-page.is-open .final-letter-para {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .final-letter-page.is-open .final-letter-para:nth-child(1) { transition-delay: 0.14s; }
+    .final-letter-page.is-open .final-letter-para:nth-child(2) { transition-delay: 0.28s; }
+    .final-letter-page.is-open .final-letter-para:nth-child(3) { transition-delay: 0.42s; }
+
+    .final-letter-divider {
+      width: 110px;
+      height: 1px;
+      margin: 1.4rem auto 1rem;
+      background: linear-gradient(90deg, transparent, rgba(196, 99, 133, 0.55), transparent);
+    }
+
+    .final-letter-sign {
+      font-family: var(--font-script);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--pink-accent-deep);
+      white-space: nowrap;
+    }
+
+    .final-back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 10px 24px rgba(176, 104, 130, 0.2),
+        0 0 0 1px rgba(212, 120, 153, 0.22);
+      color: #6B2340;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: transform 0.24s var(--ease), background-color 0.24s ease;
+    }
+
+    .final-back-btn:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .final-back-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ========================================================================
+       8. FLOATING CIRCULAR GLASSMORPHISM MUSIC BUTTON (Adaptive Dark / Soft Pink)
+       ======================================================================== */
+    .music-fab {
+      position: fixed;
+      bottom: max(1.1rem, env(safe-area-inset-bottom, 1.1rem));
+      inset-inline-end: 1rem;
+      z-index: 120;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 227, 195, 0.42);
+      background: rgba(16, 25, 53, 0.62);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.40);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      transition: transform 0.28s var(--ease), border-color 0.28s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body.is-pink-theme .music-fab {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(255, 255, 255, 0.96);
+      color: var(--pink-accent-deep);
+      box-shadow:
+        0 12px 28px rgba(176, 104, 130, 0.26),
+        0 0 0 1px rgba(212, 120, 153, 0.28);
+    }
+
+    .music-fab:hover { transform: translateY(-2px) scale(1.05); }
+    .music-fab:active { transform: scale(0.92); }
+
+    .music-fab::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(223, 192, 142, 0.6);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.is-pink-theme .music-fab::after {
+      border-color: rgba(212, 120, 153, 0.62);
+    }
+
+    .music-fab.is-playing::after {
+      animation: musicRing 2.1s ease-out infinite;
+    }
+
+    .music-fab.is-playing .icon-music-note {
+      animation: gentleNoteSway 2.4s ease-in-out infinite;
+    }
+
+    .music-fab .icon-music-off { display: block; }
+    .music-fab .icon-music-note { display: none; }
+    .music-fab.is-playing .icon-music-off { display: none; }
+    .music-fab.is-playing .icon-music-note { display: block; }
+
+    @keyframes musicRing {
+      0% { transform: scale(0.92); opacity: 0.72; }
+      80% { transform: scale(1.3); opacity: 0; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    @keyframes gentleNoteSway {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.08); }
+    }
+
+    @media (min-width: 480px) {
+      .hero-content {
+        width: min(410px, 100%);
+      }
+      .search-stage {
+        width: min(410px, 100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .search-orb, .music-fab::after, .icon-music-note, .lock-crest::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="is-locked is-pink-theme">
+  <!-- =======================================================================
+       0. PASSWORD LOCK SCREEN (Password: حياه)
+       ======================================================================= -->
+  <section class="lock-screen" id="lockScreen" aria-label="صفحة كلمة السر">
+    <div class="search-orb search-orb--1" aria-hidden="true"></div>
+    <div class="search-orb search-orb--2" aria-hidden="true"></div>
+
+    <div class="lock-card" id="lockCard">
+      <div class="lock-crest" aria-hidden="true">
+        <svg class="icon-locked" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="3"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          <circle cx="12" cy="16" r="1.3" fill="currentColor"></circle>
+        </svg>
+        <svg class="icon-unlocked" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <div class="lock-couple-pill">طه ❤️ مريم</div>
+      <h1 class="lock-title">مكان خاص ليكي لوحدك 🔒</h1>
+      <p class="lock-subtitle">اكتبي كلمة السر عشان تفتحي هديتك ✨</p>
+
+      <form class="lock-form" id="lockForm" novalidate>
+        <div class="lock-input-wrap">
+          <input
+            class="lock-input"
+            id="passwordInput"
+            type="password"
+            dir="rtl"
+            placeholder="اكتبي كلمة السر"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-label="كلمة السر"
+          >
+          <button class="lock-eye-btn" id="togglePwdBtn" type="button" aria-label="إظهار أو إخفاء كلمة السر">
+            <svg class="eye-open" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
+        </div>
+
+        <p class="lock-error" id="lockError" role="alert" aria-live="polite"></p>
+
+        <button class="lock-submit-btn" id="btnUnlock" type="submit">افتحي المفاجأة ❤️</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       1. OPENING SEARCH SCREEN
+       ======================================================================= -->
+  <section class="search-screen" id="searchScreen" aria-label="Opening Search" aria-hidden="true" inert>
+    <div class="search-orb search-orb--1" aria-hidden="true"></div>
+    <div class="search-orb search-orb--2" aria-hidden="true"></div>
+
+    <div class="search-stage" id="searchStage">
+      <div class="search-bar-shell" id="searchBarShell">
+        <div class="search-text-track" aria-live="polite">
+          <span id="typedQuery"></span>
+          <span class="search-caret" id="searchCaret" aria-hidden="true"></span>
+        </div>
+        <button class="search-icon-btn" id="searchIconBtn" type="button" tabindex="-1" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="search-feedback-slot" aria-live="polite">
+        <div class="search-loader" id="searchLoader" hidden aria-label="Loading">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="search-found-pill" id="searchFound" hidden>لقيناها ❤️</div>
+      </div>
+    </div>
+
+    <canvas class="reveal-magic-canvas" id="revealMagicCanvas" aria-hidden="true"></canvas>
+
+    <div class="welcome-2027-banner" aria-live="polite">
+      <div class="mariam-halo" id="mariamHalo" aria-hidden="true"></div>
+      <div class="mariam-ring" id="mariamRing" aria-hidden="true"></div>
+      <span class="mariam-crest" id="mariamCrest" aria-hidden="true">✦ ♥ ✦</span>
+      <p class="welcome-2027-text" id="welcome2027Text">
+        <span class="mariam-word">هيا</span>
+        <span class="mariam-word mariam-word--name">مريم</span>
+        <span class="mariam-word">نن عيوني</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       2. MAIN HERO SCREEN (2027 • طه & مريم • Love Line • دوسي هنا 🙈)
+       ======================================================================= -->
+  <section class="hero-screen" id="heroScreen" aria-hidden="true" inert>
+    <canvas class="hero-bg-canvas" id="heroBgCanvas" aria-hidden="true"></canvas>
+    <video
+      class="hero-bg-video"
+      id="heroBgVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    >
+      <source src="https://assets.mixkit.co/videos/4157/4157-720.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-year" dir="ltr">2027</div>
+      <h1 class="hero-names">طه <span class="hero-amp">&amp;</span> مريم</h1>
+      <p class="hero-love-line">
+        كل سنة وانتي أحلى حاجة في حياتي يا مريم، ويا رب أيامنا الجاية كلها تبقى فرحة وإحنا سوا ❤️
+      </p>
+      <button class="hero-glass-cta" id="btnEnterContent" type="button">دوسي هنا 🙈</button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       3 - 6. MAIN CONTENT PAGE
+       ======================================================================= -->
+  <main class="content-page" id="contentPage" hidden aria-hidden="true" inert>
+    <!-- 3. LIVE CALENDAR COUNTER (Since 22/09/2026) -->
+    <section class="story-section story-section--counter" id="counterSection">
+      <div class="container">
+        <h2 class="section-title reveal">بقالنا مع بعض ♥🙈</h2>
+        <div class="section-date-pill reveal d-1" dir="ltr">Since 22 / 09 / 2026 ❤️</div>
+        <div class="counter-grid reveal d-2" role="timer" aria-live="polite">
+          <div class="counter-card">
+            <span class="counter-num" id="cdYears" dir="ltr">0</span>
+            <span class="counter-label">السنوات</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="cdMonths" dir="ltr">0</span>
+            <span class="counter-label">الأشهر</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="cdDays" dir="ltr">0</span>
+            <span class="counter-label">الأيام</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="cdHours" dir="ltr">00</span>
+            <span class="counter-label">الساعات</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="cdMinutes" dir="ltr">00</span>
+            <span class="counter-label">الدقائق</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="cdSeconds" dir="ltr">00</span>
+            <span class="counter-label">الثواني</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. OUR SPECIAL DATE -->
+    <section class="story-section" id="milestoneSection">
+      <div class="container">
+        <h2 class="section-title reveal">أحلى تاريخ في حياتي ✨</h2>
+        <article class="milestone-card reveal d-1">
+          <span class="milestone-date-badge" dir="ltr">22 / 09 / 2026</span>
+          <p class="milestone-text">
+            اليوم اللي الدنيا كلها اتغيرت فيه، وبقيتي إنتي أحلى حكاية ونعمة دخلت حياتي يا مريم ❤️
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. PROMISES SECTION -->
+    <section class="story-section" id="promisesSection">
+      <div class="container">
+        <h2 class="section-title reveal">وعودي ليكي ❤️</h2>
+        <div class="promises-stack" id="promisesStack"></div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE FLIP MESSAGE CARDS -->
+    <section class="story-section" id="messagesSection">
+      <div class="container">
+        <h2 class="section-title reveal">رسائل صغيرة من قلبي ليكي 💌</h2>
+        <p class="section-subtitle reveal d-1">اضغطي على كل هدية عشان تفتحيها 🎁</p>
+        <div class="messages-grid" id="messagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ELEGANT VISUAL DIVIDER -->
+    <div class="luxury-divider reveal" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <span></span>
+    </div>
+
+    <!-- 6. FINALE LOVE LETTER CTA -->
+    <section class="story-section" id="finaleSection">
+      <div class="container">
+        <h2 class="section-title section-title--en reveal" dir="ltr">I Love You</h2>
+        <p class="finale-teaser reveal d-1">لسه في رسالة خاصة من قلبي ليكي يا مريم ✨</p>
+        <div class="final-cta-wrap reveal d-2">
+          <button class="final-cta-btn" id="btnOpenFinalLetter" type="button">
+            <span>افتحي الرسالة</span>
+            <span class="final-cta-heart" aria-hidden="true">❤️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATED SECOND PAGE: ROMANTIC LOVE LETTER -->
+  <section class="final-letter-page" id="finalLetterPage" hidden aria-hidden="true" inert aria-label="رسالة خاصة ليكي">
+    <canvas class="final-letter-canvas" id="finalLetterCanvas" aria-hidden="true"></canvas>
+    <div class="final-letter-shell">
+      <article class="final-letter-card">
+        <div class="final-letter-badge" dir="ltr">✦ 22 / 09 / 2026 ✦</div>
+        <h2 class="final-letter-heading" id="finalLetterHeading">لأحلى مريم في الدنيا ❤️</h2>
+        <div class="final-letter-body" id="finalLetterBody"></div>
+        <div class="final-letter-divider" aria-hidden="true"></div>
+        <p class="final-letter-sign" id="finalLetterSign">طه ❤️ مريم</p>
+      </article>
+      <button class="final-back-btn" id="btnBackFromLetter" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+        <span>رجوع</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 8. BACKGROUND MUSIC PLAYER & FLOATING CIRCULAR GLASS BUTTON -->
+  <audio id="bgMusic" loop preload="auto" playsinline src="https://e.top4top.io/m_39718p2r21.mp4"></audio>
+
+  <button
+    class="music-fab"
+    id="musicFab"
+    type="button"
+    hidden
+    aria-label="تشغيل أو إيقاف الموسيقى"
+    aria-pressed="false"
+  >
+    <svg class="icon-music-note" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <svg class="icon-music-off" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+      <line x1="3" y1="3" x2="21" y2="21"/>
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ====================================================================
+         EDITABLE CONFIGURATION — طه & مريم
+         ==================================================================== */
+      const CONFIG = {
+        password: "حياه",
+        searchSentence: "أجمل حاجة دخلت حياتي ❤️",
+
+        // التاريخ: 22/09/2026
+        relationshipStart: { year: 2026, month: 9, day: 22, hour: 0, minute: 0, second: 0 },
+
+        // وعودي ليكي:
+        promises: [
+          "أوعدك أفضل جنبك وأكون سندك وأمانك في كل وقت.",
+          "أوعدك أفضل أختارك كل يوم، وأحاول دايمًا أخليكي مبسوطة ومرتاحة.",
+          "أوعدك إن كل يوم وكل سنة جديدة نعيشها سوا تكون أحلى من اللي قبلها."
+        ],
+
+        // 3 رسائل قصيرة في كروت الهدايا:
+        messages: [
+          "يمكن مش بعرف أقول كلام كبير، بس والله وجودك في حياتي من يوم 22/9 هو أكتر حاجة مخلّياني مطمئن ومبسوط كل يوم ❤️",
+          "ضحكتك عندي بالدنيا كلها يا مريم، وأحلى لحظة في يومي هي اللحظة اللي بشوفك فيها مبسوطة ومرتاحة 🥰",
+          "لو الزمن رجع بيا ألف مرة، هختارك إنتي تاني وتالت من غير لحظة تفكير… بحبك يا مريم ❤️"
+        ],
+
+        // رسالة حب مصرية من طه لمريم:
+        finalLetter: {
+          heading: "لأحلى مريم في الدنيا ❤️",
+          paragraphs: [
+            "يا مريم… من يوم 22/9 وأنا حاسس إن الدنيا كلها بقى ليها طعم تاني، مش مجرد تاريخ عدّى في حياتي، ده اليوم اللي لقيت فيه راحتي وأماني وأجمل نعمة ربنا رزقني بيها.",
+            "والله يا روحي وجودك معايا بيفرّق معايا في كل تفصيلة في يومي، كفاية إني أسمع صوتك أو أشوف ضحكتك عشان أنسى أي تعب… إنتي بجد مش بس حبيبتي، إنتي بيتي وأقرب حد لقلبي في الدنيا كلها.",
+            "ربنا يخليكي ليا وما يحرمنيش منك أبدًا يا مريم، ويا رب نفضل دايمًا سوا إيدينا في إيد بعض، وكل سنة وإحنا أقرب لبعض وأسعد من اللي قبلها… بحبك أوي ❤️✨"
+          ],
+          signature: "طه ❤️ مريم"
+        }
+      };
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      function setThemeColor(hex, isPink) {
+        if (metaTheme) metaTheme.setAttribute("content", hex);
+        document.body.classList.toggle("is-pink-theme", Boolean(isPink));
+      }
+
+      function normalizeArabicPassword(str) {
+        return String(str || "")
+          .trim()
+          .replace(/\s+/g, "")
+          .replace(/ة/g, "ه");
+      }
+
+      /* ====================================================================
+         0. PASSWORD LOCK GATE ("حياه" / "حياة")
+         ==================================================================== */
+      const lockScreen = document.getElementById("lockScreen");
+      const lockCard = document.getElementById("lockCard");
+      const lockForm = document.getElementById("lockForm");
+      const passwordInput = document.getElementById("passwordInput");
+      const togglePwdBtn = document.getElementById("togglePwdBtn");
+      const lockError = document.getElementById("lockError");
+      const btnUnlock = document.getElementById("btnUnlock");
+      let isUnlocked = false;
+
+      if (togglePwdBtn && passwordInput) {
+        togglePwdBtn.addEventListener("click", function () {
+          const showing = passwordInput.type === "text";
+          passwordInput.type = showing ? "password" : "text";
+          togglePwdBtn.classList.toggle("is-shown", !showing);
+          passwordInput.focus();
+        });
+      }
+
+      if (passwordInput && lockError) {
+        passwordInput.addEventListener("input", function () {
+          if (lockError.classList.contains("is-visible")) {
+            lockError.classList.remove("is-visible");
+          }
+        });
+      }
+
+      if (lockForm) {
+        lockForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (isUnlocked) return;
+
+          const entered = normalizeArabicPassword(passwordInput ? passwordInput.value : "");
+          const expected = normalizeArabicPassword(CONFIG.password);
+
+          if (entered === expected) {
+            isUnlocked = true;
+            if (lockError) {
+              lockError.textContent = "";
+              lockError.classList.remove("is-visible");
+            }
+            if (passwordInput) passwordInput.blur();
+            if (lockCard) lockCard.classList.add("is-unlocked");
+            if (btnUnlock) {
+              btnUnlock.disabled = true;
+              btnUnlock.textContent = "أهلاً يا قمر ❤️";
+            }
+
+            revealMusicButton();
+            attemptMusicStart();
+
+            setTimeout(function () {
+              if (lockScreen) lockScreen.classList.add("is-exiting");
+              if (searchScreen) {
+                searchScreen.removeAttribute("inert");
+                searchScreen.setAttribute("aria-hidden", "false");
+              }
+              if (searchStage) searchStage.classList.add("is-ready");
+              runOpeningSearch();
+
+              setTimeout(function () {
+                if (lockScreen) {
+                  lockScreen.classList.add("is-gone");
+                  lockScreen.setAttribute("inert", "");
+                  lockScreen.setAttribute("aria-hidden", "true");
+                }
+              }, 820);
+            }, 520);
+          } else {
+            if (lockError) {
+              lockError.textContent = entered
+                ? "كلمة السر غلط يا قمر… جربي تاني 🙈"
+                : "اكتبي كلمة السر الأول يا قمر 🙈";
+              lockError.classList.add("is-visible");
+            }
+            if (lockCard) {
+              lockCard.classList.remove("is-shaking");
+              void lockCard.offsetWidth;
+              lockCard.classList.add("is-shaking");
+            }
+            if (passwordInput) {
+              passwordInput.focus();
+              passwordInput.select();
+            }
+          }
+        });
+      }
+
+      /* ====================================================================
+         1. OPENING SEARCH SEQUENCE -> CINEMATIC TRANSITION TO HERO
+         ==================================================================== */
+      const searchScreen = document.getElementById("searchScreen");
+      const searchStage = document.getElementById("searchStage");
+      const searchBarShell = document.getElementById("searchBarShell");
+      const searchIconBtn = document.getElementById("searchIconBtn");
+      const typedQuery = document.getElementById("typedQuery");
+      const searchCaret = document.getElementById("searchCaret");
+      const searchLoader = document.getElementById("searchLoader");
+      const searchFound = document.getElementById("searchFound");
+      const welcome2027Text = document.getElementById("welcome2027Text");
+      const mariamHalo = document.getElementById("mariamHalo");
+      const mariamRing = document.getElementById("mariamRing");
+      const mariamCrest = document.getElementById("mariamCrest");
+      const revealMagicCanvas = document.getElementById("revealMagicCanvas");
+      const heroScreen = document.getElementById("heroScreen");
+      const heroBgVideo = document.getElementById("heroBgVideo");
+      const btnEnterContent = document.getElementById("btnEnterContent");
+      const contentPage = document.getElementById("contentPage");
+
+      function wait(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      /* Magical Floating Rose Petals, Hearts & Golden Stardust Burst for "هيا مريم نن عيوني" */
+      function launchMariamRevealMagic() {
+        if (!revealMagicCanvas || reducedMotion) return;
+        const rCtx = revealMagicCanvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rw = revealMagicCanvas.clientWidth || window.innerWidth;
+        const rh = revealMagicCanvas.clientHeight || window.innerHeight;
+        revealMagicCanvas.width = Math.floor(rw * dpr);
+        revealMagicCanvas.height = Math.floor(rh * dpr);
+        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cx = rw / 2;
+        const cy = rh / 2;
+        const items = [];
+        const colors = ["#E48AA9", "#C46385", "#DFB37B", "#FFFFFF", "#F5B5CA"];
+
+        for (let i = 0; i < 62; i++) {
+          const angle = (Math.PI * 2 * i) / 62 + (Math.random() - 0.5) * 0.25;
+          const speed = 1.1 + Math.random() * 4.4;
+          const kind = i % 5 === 0 ? "heart" : (i % 3 === 0 ? "petal" : "spark");
+          items.push({
+            x: cx + (Math.random() - 0.5) * 24,
+            y: cy + (Math.random() - 0.5) * 20,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (kind === "heart" ? 0.65 : 0.25),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.08,
+            size: kind === "heart" ? (5 + Math.random() * 5) : (kind === "petal" ? (6 + Math.random() * 5) : (1.6 + Math.random() * 2.4)),
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 0.95,
+            decay: 0.007 + Math.random() * 0.007,
+            kind: kind
+          });
+        }
+
+        function drawMiniHeart(ctx, x, y, s, rot, color, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.35);
+          ctx.bezierCurveTo(-s, -s * 0.35, -s * 0.5, -s * 1.15, 0, -s * 0.4);
+          ctx.bezierCurveTo(s * 0.5, -s * 1.15, s, -s * 0.35, 0, s * 0.35);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function frame() {
+          if (searchScreen.classList.contains("is-gone")) return;
+          rCtx.clearRect(0, 0, rw, rh);
+          let alive = 0;
+          for (let i = 0; i < items.length; i++) {
+            const p = items[i];
+            if (p.alpha <= 0) continue;
+            alive++;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.978;
+            p.vy = p.vy * 0.978 + (p.kind === "petal" ? 0.025 : -0.006);
+            p.rot += p.vrot;
+            p.alpha = Math.max(0, p.alpha - p.decay);
+
+            if (p.kind === "heart") {
+              drawMiniHeart(rCtx, p.x, p.y, p.size, p.rot, p.color, p.alpha);
+            } else if (p.kind === "petal") {
+              rCtx.save();
+              rCtx.translate(p.x, p.y);
+              rCtx.rotate(p.rot);
+              rCtx.globalAlpha = p.alpha * 0.85;
+              rCtx.fillStyle = p.color;
+              rCtx.beginPath();
+              rCtx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+              rCtx.fill();
+              rCtx.restore();
+            } else {
+              rCtx.save();
+              rCtx.globalAlpha = p.alpha;
+              rCtx.fillStyle = p.color;
+              rCtx.beginPath();
+              rCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              rCtx.fill();
+              rCtx.restore();
+            }
+          }
+          if (alive > 0) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      async function runOpeningSearch() {
+        const chars = Array.from(CONFIG.searchSentence);
+        await wait(380);
+
+        for (let i = 0; i < chars.length; i++) {
+          typedQuery.textContent += chars[i];
+          await wait(reducedMotion ? 16 : 62);
+        }
+
+        await wait(320);
+        searchCaret.classList.add("is-stopped");
+
+        searchIconBtn.classList.add("is-pressing");
+        await wait(240);
+        searchIconBtn.classList.remove("is-pressing");
+
+        searchLoader.hidden = false;
+        await wait(880);
+        searchLoader.hidden = true;
+
+        searchFound.hidden = false;
+        await wait(1050);
+
+        searchBarShell.classList.add("is-hiding");
+        searchFound.hidden = true;
+        await wait(320);
+        if (mariamHalo) mariamHalo.classList.add("is-visible");
+        if (mariamRing) mariamRing.classList.add("is-visible");
+        if (mariamCrest) mariamCrest.classList.add("is-visible");
+        welcome2027Text.classList.add("is-visible");
+        launchMariamRevealMagic();
+        await wait(2350);
+
+        enterHeroScreen();
+      }
+
+      function enterHeroScreen() {
+        searchScreen.classList.add("is-exiting");
+        heroScreen.removeAttribute("inert");
+        heroScreen.setAttribute("aria-hidden", "false");
+        heroScreen.classList.add("is-active");
+        setThemeColor("#0A1022", false);
+        revealMusicButton();
+        attemptMusicStart();
+
+        if (heroBgVideo) {
+          heroBgVideo.muted = true;
+          const vp = heroBgVideo.play();
+          if (vp && typeof vp.catch === "function") vp.catch(function () {});
+        }
+
+        setTimeout(function () {
+          searchScreen.classList.add("is-gone");
+          searchScreen.setAttribute("inert", "");
+        }, 980);
+      }
+
+      if (heroBgVideo) {
+        const markReady = function () { heroBgVideo.classList.add("is-ready"); };
+        heroBgVideo.addEventListener("loadeddata", markReady, { once: true });
+        heroBgVideo.addEventListener("canplay", markReady, { once: true });
+        if (heroBgVideo.readyState >= 2) markReady();
+      }
+
+      /* ====================================================================
+         2. FESTIVE MIDNIGHT NAVY & CHAMPAGNE GOLD HERO FIREWORKS CANVAS
+         ==================================================================== */
+      const heroCanvas = document.getElementById("heroBgCanvas");
+      if (heroCanvas && !reducedMotion) {
+        const ctx = heroCanvas.getContext("2d");
+        let w = 0;
+        let h = 0;
+        const sparks = [];
+        const stars = [];
+        const palette = ["#F5E3C3", "#DFC08E", "#F7D2DF", "#FFFDF9"];
+        let lastBurst = 0;
+
+        function resizeHeroCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = heroCanvas.clientWidth || window.innerWidth;
+          h = heroCanvas.clientHeight || window.innerHeight;
+          heroCanvas.width = Math.floor(w * dpr);
+          heroCanvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeHeroCanvas();
+        window.addEventListener("resize", resizeHeroCanvas, { passive: true });
+
+        for (let i = 0; i < 40; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.6 + Math.random() * 1.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.015 + Math.random() * 0.02
+          });
+        }
+
+        function spawnHeroBurst() {
+          const bx = w * (0.16 + Math.random() * 0.68);
+          const by = h * (0.14 + Math.random() * 0.42);
+          const color = palette[Math.floor(Math.random() * palette.length)];
+          const count = 34;
+          for (let i = 0; i < count; i++) {
+            const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+            const sp = 0.9 + Math.random() * 2.8;
+            sparks.push({
+              x: bx, y: by,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              life: 1,
+              decay: 0.012 + Math.random() * 0.01,
+              size: 1 + Math.random() * 1.8,
+              color: color
+            });
+          }
+        }
+
+        function renderHeroBg(now) {
+          if (heroScreen && heroScreen.classList.contains("is-active") && !heroScreen.classList.contains("is-leaving")) {
+            ctx.fillStyle = "rgba(7, 12, 27, 0.22)";
+            ctx.fillRect(0, 0, w, h);
+
+            for (let i = 0; i < stars.length; i++) {
+              const s = stars[i];
+              s.phase += s.speed;
+              const a = 0.14 + 0.42 * (0.5 + 0.5 * Math.sin(s.phase));
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(245, 227, 195, " + a.toFixed(3) + ")";
+              ctx.fill();
+            }
+
+            if (now - lastBurst > 1600) {
+              lastBurst = now;
+              spawnHeroBurst();
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const p = sparks[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vx *= 0.985;
+              p.vy = p.vy * 0.985 + 0.028;
+              p.life -= p.decay;
+              if (p.life <= 0) {
+                sparks.splice(i, 1);
+                continue;
+              }
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fillStyle = p.color;
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          }
+          requestAnimationFrame(renderHeroBg);
+        }
+        requestAnimationFrame(renderHeroBg);
+      }
+
+      /* ====================================================================
+         TRANSITION FROM HERO ("دوسي هنا 🙈") -> CONTENT PAGE
+         ==================================================================== */
+      let contentEntered = false;
+      function enterContentPage() {
+        if (contentEntered) return;
+        contentEntered = true;
+
+        attemptMusicStart();
+
+        heroScreen.classList.add("is-leaving");
+        heroScreen.setAttribute("inert", "");
+        heroScreen.setAttribute("aria-hidden", "true");
+
+        contentPage.hidden = false;
+        contentPage.removeAttribute("inert");
+        contentPage.setAttribute("aria-hidden", "false");
+        document.body.classList.remove("is-locked");
+        setThemeColor("#FCE4EC", true);
+
+        try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
+        catch (_) { window.scrollTo(0, 0); }
+
+        requestAnimationFrame(function () {
+          contentPage.classList.add("is-visible");
+          initScrollReveals();
+        });
+
+        setTimeout(function () {
+          heroScreen.classList.remove("is-active");
+          heroScreen.hidden = true;
+          if (heroBgVideo && !heroBgVideo.paused) heroBgVideo.pause();
+        }, 850);
+      }
+
+      if (btnEnterContent) {
+        btnEnterContent.addEventListener("click", enterContentPage);
+      }
+
+      /* ====================================================================
+         3. LIVE EXACT CALENDAR COUNTER SINCE 22/09/2026
+         ==================================================================== */
+      const cdYears = document.getElementById("cdYears");
+      const cdMonths = document.getElementById("cdMonths");
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+      let lastSecond = null;
+
+      function pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+      }
+
+      function computeCalendarDiff(startObj, now) {
+        const start = new Date(
+          startObj.year,
+          startObj.month - 1,
+          startObj.day,
+          startObj.hour,
+          startObj.minute,
+          startObj.second
+        );
+
+        if (now.getTime() <= start.getTime()) {
+          return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+        }
+
+        let years = now.getFullYear() - start.getFullYear();
+        let months = now.getMonth() - start.getMonth();
+        let days = now.getDate() - start.getDate();
+        let hours = now.getHours() - start.getHours();
+        let minutes = now.getMinutes() - start.getMinutes();
+        let seconds = now.getSeconds() - start.getSeconds();
+
+        if (seconds < 0) { seconds += 60; minutes -= 1; }
+        if (minutes < 0) { minutes += 60; hours -= 1; }
+        if (hours < 0) { hours += 24; days -= 1; }
+        if (days < 0) {
+          const daysInPrevMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          days += daysInPrevMonth;
+          months -= 1;
+        }
+        if (months < 0) { months += 12; years -= 1; }
+
+        return {
+          years: Math.max(0, years),
+          months: Math.max(0, months),
+          days: Math.max(0, days),
+          hours: Math.max(0, hours),
+          minutes: Math.max(0, minutes),
+          seconds: Math.max(0, seconds)
+        };
+      }
+
+      function updateLiveCounter() {
+        const diff = computeCalendarDiff(CONFIG.relationshipStart, new Date());
+        if (cdYears) cdYears.textContent = String(diff.years);
+        if (cdMonths) cdMonths.textContent = String(diff.months);
+        if (cdDays) cdDays.textContent = String(diff.days);
+        if (cdHours) cdHours.textContent = pad2(diff.hours);
+        if (cdMinutes) cdMinutes.textContent = pad2(diff.minutes);
+        if (cdSeconds) {
+          cdSeconds.textContent = pad2(diff.seconds);
+          if (lastSecond !== null && lastSecond !== diff.seconds) {
+            cdSeconds.classList.add("is-tick");
+            setTimeout(function () { cdSeconds.classList.remove("is-tick"); }, 180);
+          }
+        }
+        lastSecond = diff.seconds;
+      }
+
+      updateLiveCounter();
+      setInterval(updateLiveCounter, 1000);
+
+      /* ====================================================================
+         4. RENDER PROMISES STACK
+         ==================================================================== */
+      const promisesStack = document.getElementById("promisesStack");
+      if (promisesStack && Array.isArray(CONFIG.promises)) {
+        CONFIG.promises.forEach(function (text, idx) {
+          const card = document.createElement("article");
+          card.className = "promise-card reveal d-" + ((idx % 3) + 1);
+          card.textContent = text;
+          promisesStack.appendChild(card);
+        });
+      }
+
+      /* ====================================================================
+         5. RENDER 3 INTERACTIVE 180-DEGREE FLIP GIFT MESSAGE CARDS
+         ==================================================================== */
+      const messagesGrid = document.getElementById("messagesGrid");
+
+      function createGiftIconSvg() {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("width", "30");
+        svg.setAttribute("height", "30");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.75");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+
+        const paths = [
+          "M20 12v10H4V12",
+          "M2 7h20v5H2z",
+          "M12 22V7",
+          "M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z",
+          "M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"
+        ];
+        paths.forEach(function (d) {
+          const p = document.createElementNS(ns, "path");
+          p.setAttribute("d", d);
+          svg.appendChild(p);
+        });
+        return svg;
+      }
+
+      if (messagesGrid) {
+        CONFIG.messages.forEach(function (msgText, index) {
+          const cardBtn = document.createElement("button");
+          cardBtn.type = "button";
+          cardBtn.className = "flip-card reveal d-" + (index + 1);
+          cardBtn.setAttribute("aria-pressed", "false");
+          cardBtn.setAttribute("aria-label", "رسالة هدية " + (index + 1));
+
+          const inner = document.createElement("div");
+          inner.className = "flip-card-inner";
+
+          const front = document.createElement("div");
+          front.className = "flip-face flip-face--front";
+          const emblem = document.createElement("span");
+          emblem.className = "gift-emblem";
+          emblem.appendChild(createGiftIconSvg());
+          front.appendChild(emblem);
+
+          const back = document.createElement("div");
+          back.className = "flip-face flip-face--back";
+          const p = document.createElement("p");
+          p.className = "flip-message-text";
+          p.textContent = msgText;
+          back.appendChild(p);
+
+          inner.appendChild(front);
+          inner.appendChild(back);
+          cardBtn.appendChild(inner);
+
+          cardBtn.addEventListener("click", function () {
+            const flipped = !cardBtn.classList.contains("is-flipped");
+            cardBtn.classList.toggle("is-flipped", flipped);
+            cardBtn.setAttribute("aria-pressed", String(flipped));
+          });
+
+          messagesGrid.appendChild(cardBtn);
+        });
+      }
+
+      /* ====================================================================
+         7. DEDICATED SECOND PAGE LOVE LETTER + FLOATING PETALS
+         ==================================================================== */
+      const btnOpenFinalLetter = document.getElementById("btnOpenFinalLetter");
+      const finalLetterPage = document.getElementById("finalLetterPage");
+      const finalLetterHeading = document.getElementById("finalLetterHeading");
+      const finalLetterBody = document.getElementById("finalLetterBody");
+      const finalLetterSign = document.getElementById("finalLetterSign");
+      const btnBackFromLetter = document.getElementById("btnBackFromLetter");
+      const finalLetterCanvas = document.getElementById("finalLetterCanvas");
+      let finalLetterRaf = null;
+      let savedScrollY = 0;
+
+      if (CONFIG.finalLetter) {
+        if (finalLetterHeading && CONFIG.finalLetter.heading) {
+          finalLetterHeading.textContent = CONFIG.finalLetter.heading;
+        }
+        if (finalLetterSign && CONFIG.finalLetter.signature) {
+          finalLetterSign.textContent = CONFIG.finalLetter.signature;
+        }
+        if (finalLetterBody && Array.isArray(CONFIG.finalLetter.paragraphs)) {
+          CONFIG.finalLetter.paragraphs.forEach(function (paraText) {
+            const p = document.createElement("p");
+            p.className = "final-letter-para";
+            p.textContent = paraText;
+            finalLetterBody.appendChild(p);
+          });
+        }
+      }
+
+      function stopFinalPetals() {
+        if (finalLetterRaf !== null) {
+          cancelAnimationFrame(finalLetterRaf);
+          finalLetterRaf = null;
+        }
+      }
+
+      function startFinalPetals() {
+        if (!finalLetterCanvas || reducedMotion) return;
+        stopFinalPetals();
+        const ctx = finalLetterCanvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        finalLetterCanvas.width = Math.floor(w * dpr);
+        finalLetterCanvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const particles = [];
+        for (let i = 0; i < 24; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vy: 0.35 + Math.random() * 0.65,
+            vx: (Math.random() - 0.5) * 0.4,
+            size: 5 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            rotSp: (Math.random() - 0.5) * 0.02,
+            isHeart: i % 3 === 0,
+            alpha: 0.25 + Math.random() * 0.38
+          });
+        }
+
+        function draw() {
+          if (!finalLetterPage || finalLetterPage.hidden) {
+            finalLetterRaf = null;
+            return;
+          }
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(p.y * 0.014) * 0.22;
+            p.rot += p.rotSp;
+            if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+            if (p.x < -20) p.x = w + 20;
+            if (p.x > w + 20) p.x = -20;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.alpha;
+            if (p.isHeart) {
+              const s = p.size * 0.62;
+              ctx.fillStyle = "#D47899";
+              ctx.beginPath();
+              ctx.moveTo(0, s * 0.35);
+              ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.1, s * 0.8, 0, s * 1.45);
+              ctx.bezierCurveTo(s * 1.1, s * 0.8, s, -s * 0.4, 0, s * 0.35);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = "#F4B8CD";
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size * 0.65, p.size * 0.34, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          finalLetterRaf = requestAnimationFrame(draw);
+        }
+        finalLetterRaf = requestAnimationFrame(draw);
+      }
+
+      function openFinalLetterPage() {
+        if (!finalLetterPage) return;
+        savedScrollY = window.scrollY || 0;
+
+        finalLetterPage.hidden = false;
+        finalLetterPage.removeAttribute("inert");
+        finalLetterPage.setAttribute("aria-hidden", "false");
+        finalLetterPage.scrollTop = 0;
+        document.body.classList.add("is-locked");
+
+        requestAnimationFrame(function () {
+          finalLetterPage.classList.add("is-open");
+          startFinalPetals();
+        });
+      }
+
+      function closeFinalLetterPage() {
+        if (!finalLetterPage || finalLetterPage.hidden) return;
+        finalLetterPage.classList.remove("is-open");
+        finalLetterPage.setAttribute("inert", "");
+        finalLetterPage.setAttribute("aria-hidden", "true");
+        stopFinalPetals();
+        document.body.classList.remove("is-locked");
+
+        setTimeout(function () {
+          finalLetterPage.hidden = true;
+          try { window.scrollTo({ top: savedScrollY, left: 0, behavior: "instant" }); }
+          catch (_) { window.scrollTo(0, savedScrollY); }
+        }, 520);
+      }
+
+      if (btnOpenFinalLetter) {
+        btnOpenFinalLetter.addEventListener("click", openFinalLetterPage);
+      }
+      if (btnBackFromLetter) {
+        btnBackFromLetter.addEventListener("click", closeFinalLetterPage);
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (finalLetterPage && !finalLetterPage.hidden && e.key === "Escape") {
+          closeFinalLetterPage();
+        }
+      });
+
+      /* ====================================================================
+         8. SINGLETON BACKGROUND MUSIC ENGINE + FLOATING CIRCULAR GLASS BUTTON
+         ==================================================================== */
+      const bgMusic = document.getElementById("bgMusic");
+      const musicFab = document.getElementById("musicFab");
+
+      const TARGET_VOLUME = 0.72;
+      let userMuted = false;
+      let playPending = false;
+      let pausedByHide = false;
+      let gestureListenersArmed = false;
+      let fadeRaf = null;
+
+      function revealMusicButton() {
+        if (musicFab) musicFab.hidden = false;
+      }
+
+      function cancelFade() {
+        if (fadeRaf !== null) {
+          cancelAnimationFrame(fadeRaf);
+          fadeRaf = null;
+        }
+      }
+
+      function fadeMusicTo(target, ms, done) {
+        if (!bgMusic) return;
+        cancelFade();
+        const from = typeof bgMusic.volume === "number" ? bgMusic.volume : 0;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, ms > 0 ? (now - t0) / ms : 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          bgMusic.volume = Math.max(0, Math.min(1, from + (target - from) * eased));
+          if (p < 1) fadeRaf = requestAnimationFrame(step);
+          else {
+            fadeRaf = null;
+            if (typeof done === "function") done();
+          }
+        }
+        fadeRaf = requestAnimationFrame(step);
+      }
+
+      function syncMusicUI() {
+        if (!musicFab) return;
+        const playing = Boolean(bgMusic && !bgMusic.paused && !bgMusic.ended);
+        musicFab.classList.toggle("is-playing", playing);
+        musicFab.setAttribute("aria-pressed", String(playing));
+      }
+
+      function disarmGestureUnlock() {
+        if (!gestureListenersArmed) return;
+        gestureListenersArmed = false;
+        window.removeEventListener("click", onFirstGesture, true);
+        window.removeEventListener("touchend", onFirstGesture, true);
+        window.removeEventListener("keydown", onFirstGesture, true);
+      }
+
+      function armGestureUnlock() {
+        if (gestureListenersArmed || userMuted) return;
+        gestureListenersArmed = true;
+        window.addEventListener("click", onFirstGesture, { capture: true });
+        window.addEventListener("touchend", onFirstGesture, { capture: true, passive: true });
+        window.addEventListener("keydown", onFirstGesture, { capture: true });
+      }
+
+      function onFirstGesture(e) {
+        if (userMuted || !isUnlocked) { disarmGestureUnlock(); return; }
+        if (musicFab && e && e.target instanceof Node && musicFab.contains(e.target)) return;
+        attemptMusicStart();
+      }
+
+      function attemptMusicStart() {
+        if (!bgMusic || userMuted || playPending) return;
+        if (!bgMusic.paused && !bgMusic.ended) {
+          syncMusicUI();
+          disarmGestureUnlock();
+          return;
+        }
+        playPending = true;
+        bgMusic.muted = false;
+        bgMusic.volume = 0.02;
+        const p = bgMusic.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {
+            playPending = false;
+            if (userMuted) {
+              bgMusic.pause();
+              syncMusicUI();
+              return;
+            }
+            disarmGestureUnlock();
+            fadeMusicTo(TARGET_VOLUME, 900);
+            syncMusicUI();
+          }).catch(function () {
+            playPending = false;
+            armGestureUnlock();
+            syncMusicUI();
+          });
+        } else {
+          playPending = false;
+          disarmGestureUnlock();
+          fadeMusicTo(TARGET_VOLUME, 900);
+          syncMusicUI();
+        }
+      }
+
+      if (bgMusic) {
+        bgMusic.addEventListener("play", syncMusicUI);
+        bgMusic.addEventListener("pause", syncMusicUI);
+        bgMusic.addEventListener("ended", syncMusicUI);
+      }
+
+      if (musicFab) {
+        musicFab.addEventListener("click", function () {
+          if (!bgMusic) return;
+          if (!bgMusic.paused) {
+            userMuted = true;
+            disarmGestureUnlock();
+            fadeMusicTo(0, 220, function () {
+              bgMusic.pause();
+              syncMusicUI();
+            });
+          } else {
+            userMuted = false;
+            attemptMusicStart();
+          }
+        });
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (!bgMusic) return;
+        if (document.hidden) {
+          pausedByHide = !bgMusic.paused;
+          if (pausedByHide) {
+            cancelFade();
+            bgMusic.pause();
+          }
+        } else if (pausedByHide && !userMuted) {
+          pausedByHide = false;
+          attemptMusicStart();
+        }
+      });
+
+      /* ====================================================================
+         SCROLL REVEALS
+         ==================================================================== */
+      let revealInitialized = false;
+      function initScrollReveals() {
+        if (revealInitialized) return;
+        revealInitialized = true;
+        const items = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && !reducedMotion) {
+          const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.02, rootMargin: "0px 0px 40px 0px" });
+          items.forEach(function (el) { io.observe(el); });
+        } else {
+          items.forEach(function (el) { el.classList.add("in-view"); });
+        }
+      }
+
+      if (passwordInput && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+        setTimeout(function () { passwordInput.focus(); }, 250);
+      }
+    })();
+  </script>
+</body>
+</html>
